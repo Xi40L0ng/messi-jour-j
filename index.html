@@ -92,7 +92,7 @@ async function play(b){
  const fail=()=>{if(!w.isConnected)return;w.innerHTML=`<p>Cette vidéo ne peut pas être lue ici (retirée ou réservée à YouTube). <a href="https://www.youtube.com/watch?v=${b.dataset.v}" target="_blank" rel="noopener">L'ouvrir sur YouTube</a> ou <a href="${b.dataset.q}" target="_blank" rel="noopener">en chercher une autre</a>.</p>`};
  try{await yt()}catch(e){return fail()}
  if(!w.isConnected)return;
- player=new YT.Player(w.querySelector('.box>div'),{host:'https://www.youtube-nocookie.com',videoId:b.dataset.v,playerVars:{autoplay:1,playsinline:1,rel:0,hl:'fr'},events:{onError:fail}});
+ player=new YT.Player(w.querySelector('.box>div'),{host:'https://www.youtube-nocookie.com',videoId:b.dataset.v,playerVars:{autoplay:1,playsinline:1,rel:0,hl:'fr'},events:{onError:e=>{console.warn("YouTube",e.data);fail()}}});
 }
 function near(){const i=days.findIndex(x=>x[0]===m&&x[1]===d),f=s=>{for(let k=1;k<366;k++){const x=days[(i+s*k+732)%366];if(cnt(...x))return x}};return[f(-1),f(1)]}
 function age(x){const a=+x[0].slice(0,4)-y;if(!y||a<0)return'';return a===0?'<span class="d">Le jour même de ta naissance</span>':`<span class="d">Le jour de tes ${a} an${a>1?'s':''}</span>`}

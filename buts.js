@@ -169,7 +169,7 @@ const M=[
 ["2012-03-11","Barça","Racing Santander","2-0","A","La Liga",["29","56p"],"Racing Santander",[[["29","56"],"8puxG1I5q4E","r"]]],
 ["2012-03-17","Barça","Sevilla","2-0","A","La Liga",["25"],"Sevilla",[[["25"],"sqtVkJbOucM","r"]]],
 ["2012-03-20","Barça","Granada","5-3","H","La Liga",["17","67","86"],"Granada",[[["17","67","86"],"RejIueitouA","r"]]],
-["2012-03-24","Barça","Real Mallorca","2-0","A","La Liga",["25c"],"Real Mallorca",[[["25"],"W-z0ZIQPlWk","r"]]],
+["2012-03-24","Barça","Real Mallorca","2-0","A","La Liga",["25c"],"Real Mallorca",[]],
 ["2012-03-31","Barça","Athletic Bilbao","2-0","H","La Liga",["58p"],"Athletic Bilbao",[[["58"],"edWSsQZWC8U","r"]]],
 ["2012-04-03","Barça","AC Milan","3-1","H","Ligue des champions",["11p","41p"],"AC Milan",[[["11","41"],"tca1QLQrXB0","r"]]],
 ["2012-04-07","Barça","Real Zaragoza","4-1","A","La Liga",["39","86p"],"Real Zaragoza",[[["39","86"],"0fch9KSRxIY","r"]]],
