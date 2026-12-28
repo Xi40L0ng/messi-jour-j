@@ -3,7 +3,7 @@
 <h1 id="t">Test de lecture</h1><button id="go">Lancer le test</button> <button id="c">Copier le résultat</button><p id="s"></p><textarea id="r" aria-label="Résultat"></textarea><div id="p"></div>
 <script src="../buts.js"></script><script src="https://www.youtube.com/iframe_api"></script><script>
 // ?n=60&d=0 : tester n vidéos à partir de la d-ième ; ?go lance tout de suite
-const q=new URLSearchParams(location.search),V=[...new Set(M.flatMap(m=>m[8].map(v=>v[1])))].slice(+q.get('d')||0).slice(0,+q.get('n')||9999),R={},$=i=>document.getElementById(i);
+const q=new URLSearchParams(location.search),V=q.get('v')?q.get('v').split(','):[...new Set(M.flatMap(m=>m[8].map(v=>v[1])))].slice(+q.get('d')||0).slice(0,+q.get('n')||9999),R={},$=i=>document.getElementById(i);
 let k=0,on=false;
 const show=()=>{const c={};Object.values(R).forEach(x=>c[x]=(c[x]||0)+1);$('s').textContent=Object.keys(R).length+' / '+V.length+' — '+Object.entries(c).map(([a,b])=>a+' : '+b).join(', ');$('r').value=Object.entries(R).filter(x=>x[1]!=='ok').map(x=>x.join(' ')).join('\n')};
 const lane=()=>{const d=document.createElement('div');$('p').append(d);let id,t;
