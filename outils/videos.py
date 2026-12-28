@@ -49,7 +49,7 @@ ALIAS = {
 }
 REJET = re.compile(r"\b(fifa ?[012]\d|fc ?2[4-9]|pes ?\d*|e ?football|gameplay|ps[345]|xbox|simulation|reaction|reacts?|reaccion|"
                    r"preview|prediction|predicted|lineups?|podcast|press conference|rueda de prensa|interview|women|femen\w*|femin\w*|"
-                   r"u ?(?:17|19|20|23)|legends|trailer|full match|partido completo|live stream|en vivo|lego|animation|minecraft|442oons|cartoon|parod\w*|vlog\w*|gamedayvlog|stands|tribun\w*|camp nou view|stats|miss|skills?)\b")
+                   r"u ?(?:17|19|20|23)|legends|trailer|full match|partido completo|live stream|en vivo|lego|animation|minecraft|442oons|cartoon|parod\w*|vlog\w*|gamedayvlog|stands|tribun\w*|camp nou view|stats|miss|missed|skills?|audio|cadena ser|promo|dls|recreated|photos|fan view|autograph)\b")
 MOIS = "january february march april may june july august september october november december".split()
 
 
