@@ -4,7 +4,7 @@ Messi a-t-il marqué le jour de ton anniversaire ? Entre ta date de naissance : 
 
 - 937 buts, jusqu'au 1er novembre 2026 (matchs officiels et sélection, sans les amicaux de clubs)
 - 292 jours de l'année avec but, 74 sans
-- Vidéo lisible dans la page pour une partie des buts (surtout 2005-2011 et 2025-2026), recherche YouTube pour les autres
+- Une vidéo pour chacun des 618 matchs : le but seul pour 173 matchs, une vidéo du match trouvée automatiquement pour les autres
 
 ## Fichiers
 
