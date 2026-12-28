@@ -8,7 +8,15 @@ Messi a-t-il marqué le jour de ton anniversaire ? Entre ta date de naissance : 
 
 ## La 3D
 
-`but3d.html` rejoue 506 buts en 3D (three.js) : trajectoire réelle du ballon, position réelle des joueurs au moment du tir pour 448 d'entre eux, déplacements et gestes estimés. Données dans `buts3d.js`, tirées de [StatsBomb Open Data](https://github.com/statsbomb/open-data).
+`but3d.html` rejoue 875 buts sur 937 en 3D (three.js), avec une qualité affichée pour chacun :
+
+- 506 buts : ballon mesuré, et position des joueurs au moment du tir pour 448 d'entre eux ([StatsBomb Open Data](https://github.com/statsbomb/open-data))
+- 21 buts : circulation du ballon et tir mesurés (ESPN)
+- 264 buts : point de tir et d'arrivée mesurés (ESPN), joueurs repris d'un but similaire
+- 76 buts : point de tir mesuré (ESPN), le reste estimé
+- 8 penaltys sans mesure
+
+Données dans `buts3d.js`. `outils/espn.py` récupère les positions ESPN.
 
 ![StatsBomb](img/statsbomb.png)
 
