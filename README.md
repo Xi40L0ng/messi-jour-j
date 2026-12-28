@@ -13,6 +13,10 @@ Messi a-t-il marqué le jour de ton anniversaire ? Entre ta date de naissance : 
 
 Pour ajouter une vidéo, compléter le dernier champ de la ligne du match : `[["17"],"IDENTIFIANT"]`.
 
+## Compléter les vidéos
+
+Onglet Actions → « Chercher les vidéos manquantes » → Run workflow. Le résultat arrive sur la branche `videos-auto`, à relire avant fusion. En local : `pip install yt-dlp` puis `python outils/videos.py`.
+
 ## Sources
 
 [lm10-career-analysis](https://github.com/Mohaiminul2/lm10-career-analysis), [MessiStat](https://www.messistat.com/en/days), [messivsronaldo.info](https://www.messivsronaldo.info/messi-goal-explorer), [Wikipédia](https://en.wikipedia.org/wiki/List_of_international_goals_scored_by_Lionel_Messi), et [leancorv sur Kaggle](https://www.kaggle.com/datasets/leancorv/all-messi-goals-20052026) pour les liens vidéo.

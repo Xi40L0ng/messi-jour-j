@@ -81,7 +81,7 @@ const go=(a,b)=>`<button type="button" class="lk" data-k="${a},${b}">${nm(a,b)} 
 const mins=a=>a.map(x=>{const t=x.slice(-1);return x.replace(/[pc]$/,'')+"'"+(t==='p'?' (pen.)':t==='c'?' (coup franc)':'')}).join(', ');
 const EQ={'Barça':'Barcelona','Argentine':'Argentina'},vid=x=>'https://www.youtube.com/results?search_query='+encodeURIComponent(`Messi goal${x[6].length>1?'s':''} ${EQ[x[1]]||x[1]} vs ${x[7]} ${x[3]} ${x[0].slice(0,4)}`);
 const lab=v=>`Voir le${v.length>1?'s buts':' but'} (${v.map(t=>t+"'").join(', ')})`;
-const film=x=>x[8].length?`<div class="vs">${x[8].map(([t,id])=>`<button type="button" class="p" aria-expanded="false" data-v="${id}" data-q="${vid(x)}">${lab(t)}</button>`).join('')}</div>`:`<a class="v" href="${vid(x)}" target="_blank" rel="noopener">Chercher la vidéo sur YouTube</a>`;
+const film=x=>x[8].length?`<div class="vs">${x[8].map(([t,id,r])=>`<button type="button" class="p" aria-expanded="false" data-v="${id}" data-q="${vid(x)}">${r?'Voir la vidéo du match':lab(t)}</button>`).join('')}</div>`:`<a class="v" href="${vid(x)}" target="_blank" rel="noopener">Chercher la vidéo sur YouTube</a>`;
 let api,player;
 const yt=()=>api??=new Promise((ok,ko)=>{window.onYouTubeIframeAPIReady=ok;const e=document.createElement('script');e.src='https://www.youtube.com/iframe_api';e.onerror=()=>{api=null;ko()};document.head.append(e)});
 function stop(){try{player?.destroy()}catch(e){}player=null;document.querySelector('.pl')?.remove();document.querySelectorAll('.p[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'))}
