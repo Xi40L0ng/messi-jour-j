@@ -178,6 +178,49 @@ def cherche(m, chercher=recherche, verif=lisible_ailleurs):
     return None, None, erreurs
 
 
+OFFICIELS = re.compile(r"laliga|ligue 1|fifa$|bein sports|uefa$", re.I)  # chaînes qui bloquent toujours la lecture ailleurs
+
+
+def candidates(m, chercher=recherche, verif=lisible_ailleurs, nb=8):
+    """Jusqu'à nb vidéos de rechange pour un match, de la plus sûre à la moins sûre."""
+    deja = {v[1] for v in m[8]}
+    vus = {}
+    eq, adv, an = EQUIPE.get(m[1], m[1]), m[7], m[0][:4]
+    jma = "/".join(reversed(m[0].split("-")))
+    for q in requetes(m) + [f"Messi gol {adv} {jma}", f"{eq} vs {adv} {jma} all goals", f"{eq} {adv} {m[3]} {an} resumen goles"]:
+        try:
+            for v in chercher(q, 20):
+                n = note(m, v)
+                if n is not None and v["id"] not in deja and not OFFICIELS.search(v.get("channel") or ""):
+                    vus[v["id"]] = (n, v)
+        except Exception as e:
+            print("  erreur :", str(e)[:140], file=sys.stderr)
+    ok = []
+    for n, v in sorted(vus.values(), key=lambda x: -x[0]):
+        if verif(v["id"]):
+            ok.append([v["id"], v["title"], v.get("channel") or "", n])
+        if len(ok) >= nb:
+            break
+    return ok
+
+
+def mode_candidates(fils):
+    _, matchs = lire()
+    retest = set(json.loads((RACINE / "outils" / "a-retester.json").read_text()))
+    todo = [m for m in matchs.values() if not m[8] or all(len(v) > 3 or v[1] in retest for v in m[8])]
+    print(len(todo), "matchs à compléter", flush=True)
+    with ThreadPoolExecutor(fils) as ex:
+        res = {}
+        for k, (m, c) in enumerate(zip(todo, ex.map(candidates, todo)), 1):
+            res[m[0]] = c
+            if k % 25 == 0:
+                print(k, flush=True)
+    lignes = ",\n".join(f"{json.dumps(d)}:{json.dumps(c, ensure_ascii=False)}" for d, c in res.items())
+    (RACINE / "outils" / "candidates.js").write_text(
+        "// vidéos de rechange à essayer dans test-lecture.html\nconst RETEST=" + json.dumps(sorted(retest)) + ";\nconst C={\n" + lignes + "\n};\n", encoding="utf-8")
+    print("Terminé :", sum(bool(c) for c in res.values()), "matchs avec au moins une vidéo de rechange,", sum(map(len, res.values())), "vidéos")
+
+
 def lire():
     lignes = BUTS.read_text(encoding="utf-8").split("\n")
     return lignes, {i: json.loads(l.rstrip(",")) for i, l in enumerate(lignes) if l.startswith('["')}
@@ -187,7 +230,10 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--max", type=int, default=0)
     p.add_argument("--fils", type=int, default=4)
+    p.add_argument("--candidates", action="store_true", help="chercher des vidéos de rechange")
     a = p.parse_args()
+    if a.candidates:
+        return mode_candidates(a.fils)
     lignes, matchs = lire()
     todo = [i for i, m in matchs.items() if not m[8]]
     todo = todo[: a.max] if a.max else todo

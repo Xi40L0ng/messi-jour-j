@@ -30,7 +30,7 @@ label{font-weight:600;font-size:14px}select{display:block;width:100%;height:50px
 .m .y{font:800 26px/1 'Big Shoulders Display',sans-serif;grid-row:span 2}.m b{font-size:17px;line-height:1.25}.m .s{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .m small{grid-column:2/4;font-size:14px}.m .d{grid-column:2/4;justify-self:start;background:var(--sun);color:#0a2540;font-weight:700;font-size:14px;padding:2px 8px;border-radius:4px;margin-top:4px}
 .m .v{grid-column:2/4;justify-self:start;display:flex;align-items:center;min-height:44px;color:inherit;font-weight:600;font-size:15px;text-underline-offset:3px}
-.vs{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.p{background:var(--ink);color:var(--bg);border:0;border-radius:6px;min-height:44px;padding:0 14px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:9px}.p::before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--sun)}.p[aria-expanded=true]::before{border:0;width:10px;height:10px;background:var(--sun)}
+.vs{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.vs .p{text-decoration:none;background:var(--ink);color:var(--bg);border:0;border-radius:6px;min-height:44px;padding:0 14px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:9px}.p::before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--sun)}.p[aria-expanded=true]::before{border:0;width:10px;height:10px;background:var(--sun)}
 .pl{grid-column:1/4;margin-top:10px}.pl .box{aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}.pl iframe{width:100%;height:100%;border:0;display:block}.pl p{margin:6px 0 0;font-size:14px}.pl a{color:inherit}
 .none{padding:16px 0}.none p{margin:0 0 12px}
 .lk{background:var(--soft);border:0;border-radius:6px;min-height:44px;padding:8px 14px;font-weight:600;margin:0 8px 8px 0;text-align:left}
@@ -81,7 +81,7 @@ const go=(a,b)=>`<button type="button" class="lk" data-k="${a},${b}">${nm(a,b)} 
 const mins=a=>a.map(x=>{const t=x.slice(-1);return x.replace(/[pc]$/,'')+"'"+(t==='p'?' (pen.)':t==='c'?' (coup franc)':'')}).join(', ');
 const EQ={'Barça':'Barcelona','Argentine':'Argentina'},vid=x=>'https://www.youtube.com/results?search_query='+encodeURIComponent(`Messi goal${x[6].length>1?'s':''} ${EQ[x[1]]||x[1]} vs ${x[7]} ${x[3]} ${x[0].slice(0,4)}`);
 const lab=v=>`Voir le${v.length>1?'s buts':' but'} (${v.map(t=>t+"'").join(', ')})`;
-const film=x=>x[8].length?`<div class="vs">${x[8].map(([t,id,r])=>`<button type="button" class="p" aria-expanded="false" data-v="${id}" data-q="${vid(x)}">${r?'Voir la vidéo du match':lab(t)}</button>`).join('')}</div>`:`<a class="v" href="${vid(x)}" target="_blank" rel="noopener">Chercher la vidéo sur YouTube</a>`;
+const film=x=>x[8].length?`<div class="vs">${x[8].map(([t,id,r,bloq])=>{const l=r?'Voir la vidéo du match':lab(t);return bloq?`<a class="p" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${l} sur YouTube</a>`:`<button type="button" class="p" aria-expanded="false" data-v="${id}" data-q="${vid(x)}">${l}</button>`}).join('')}</div>`:`<a class="v" href="${vid(x)}" target="_blank" rel="noopener">Chercher la vidéo sur YouTube</a>`;
 let api,player;
 const yt=()=>api??=new Promise((ok,ko)=>{window.onYouTubeIframeAPIReady=ok;const e=document.createElement('script');e.src='https://www.youtube.com/iframe_api';e.onerror=()=>{api=null;ko()};document.head.append(e)});
 function stop(){try{player?.destroy()}catch(e){}player=null;document.querySelector('.pl')?.remove();document.querySelectorAll('.p[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'))}
@@ -116,7 +116,7 @@ const readHash=()=>{const h=/^#(\d{1,2})-([a-z]+)$/.exec(location.hash);if(!h)re
 const pick=(a,b)=>{m=a;d=Math.min(b,L[a]);draw();try{history.replaceState(null,'',`#${d}-${SL[m]}`)}catch(e){}};
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('f').addEventListener('change',()=>{y=+$('y').value;pick(+$('mo').value,+$('d').value)});
-document.addEventListener('click',e=>{const v=e.target.closest('.p');if(v)return play(v);const b=e.target.closest('[data-k]');if(!b)return;pick(...b.dataset.k.split(',').map(Number));if(!b.closest('.list'))$('f').scrollIntoView({block:'start'})});
+document.addEventListener('click',e=>{const v=e.target.closest('button.p');if(v)return play(v);const b=e.target.closest('[data-k]');if(!b)return;pick(...b.dataset.k.split(',').map(Number));if(!b.closest('.list'))$('f').scrollIntoView({block:'start'})});
 $('copy').addEventListener('click',async()=>{const n=cnt(m,d);try{await navigator.clipboard.writeText(n?`Messi a marqué ${bu(n)} un ${nm(m,d)}, le jour de mon anniversaire.`:`Messi n'a jamais marqué un ${nm(m,d)}, le jour de mon anniversaire.`);$('copy').textContent='Copié'}catch(e){$('copy').textContent='Copie impossible ici'}});
 addEventListener('hashchange',()=>{readHash();draw()});
 const start=s=>{readHash();if(s&&s.d){m=s.m;d=s.d;y=s.y}draw()};

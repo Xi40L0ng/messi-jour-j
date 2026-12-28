@@ -1,6 +1,11 @@
 name: Chercher les vidéos manquantes
 on:
   workflow_dispatch:
+    inputs:
+      candidates:
+        description: Chercher des vidéos de rechange pour celles qui sont bloquées
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -13,12 +18,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install yt-dlp
-      - run: python outils/videos.py
+      - run: python outils/videos.py ${{ inputs.candidates && '--candidates' || '' }}
       - name: Pousser sur la branche videos-auto pour relecture
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B videos-auto
-          git add buts.js outils/videos-trouvees.csv
+          git add buts.js outils
           git commit -m "Vidéos trouvées automatiquement, à relire"
           git push -f origin videos-auto
