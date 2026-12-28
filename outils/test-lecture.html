@@ -1,16 +1,24 @@
-<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Test de lecture</title>
-<style>body{margin:12px;font:15px/1.4 system-ui;background:#fff;color:#0a2540}#p{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px}iframe,#p>div{width:100%;height:120px}textarea{width:100%;height:160px}</style>
-<h1 id="t">Test de lecture</h1><button id="go">Lancer le test</button> <button id="c">Copier le résultat</button><p id="s"></p><textarea id="r" aria-label="Résultat"></textarea><div id="p"></div>
-<script src="../buts.js"></script><script src="https://www.youtube.com/iframe_api"></script><script>
-// ?n=60&d=0 : tester n vidéos à partir de la d-ième ; ?go lance tout de suite
-const q=new URLSearchParams(location.search),V=q.get('v')?q.get('v').split(','):[...new Set(M.flatMap(m=>m[8].map(v=>v[1])))].slice(+q.get('d')||0).slice(0,+q.get('n')||9999),R={},$=i=>document.getElementById(i);
-let k=0,on=false;
-const show=()=>{const c={};Object.values(R).forEach(x=>c[x]=(c[x]||0)+1);$('s').textContent=Object.keys(R).length+' / '+V.length+' — '+Object.entries(c).map(([a,b])=>a+' : '+b).join(', ');$('r').value=Object.entries(R).filter(x=>x[1]!=='ok').map(x=>x.join(' ')).join('\n')};
-const lane=()=>{const d=document.createElement('div');$('p').append(d);let id,t;
- const end=x=>{if(!id)return;clearTimeout(t);R[id]=x;id=null;show();next()},
- next=()=>{if(k>=V.length){p.stopVideo();return}id=V[k++];t=setTimeout(()=>end('delai'),15000);p.loadVideoById(id)};
- const p=new YT.Player(d,{host:q.get('h')||'https://www.youtube-nocookie.com',playerVars:{playsinline:1},events:{onReady:()=>{p.mute();next()},onStateChange:e=>{if(e.data===1)end('ok')},onError:e=>end('erreur '+e.data)}})};
-const go=()=>{if(on)return;on=true;for(let i=0;i<Math.min(8,V.length);i++)lane()};
-$('go').onclick=go;$('c').onclick=()=>navigator.clipboard.writeText($('s').textContent+'\n'+$('r').value);
-window.onYouTubeIframeAPIReady=()=>{if(q.has('go'))go()};if(window.YT&&YT.Player&&q.has('go'))go();show();
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Test de lecture</title>
+<style>body{margin:12px;font:16px/1.45 system-ui;background:#fff;color:#0a2540}button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#0a2540;color:#fff}#s{font-weight:700}#w{background:#ffc72c;padding:10px;border-radius:6px}#p{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px;margin-top:10px}iframe,#p>div{width:100%;height:120px}textarea{width:100%;height:120px}progress{width:100%;height:18px}</style>
+<h1>Test de lecture</h1><p id="w">Garde cet onglet affiché à l'écran jusqu'à la fin : caché, il se met en pause.</p>
+<button id="go">Lancer le test</button> <button id="c">Copier le résultat</button><p id="s">Prêt</p><progress id="b" value="0" max="1"></progress><textarea id="r" aria-label="Résultat" readonly></textarea><div id="p"></div>
+<script src="../buts.js"></script><script src="candidates.js"></script><script src="https://www.youtube.com/iframe_api"></script><script>
+// Une tâche par match : ses vidéos à retester, puis les vidéos de rechange jusqu'à la première qui se lit.
+const $=i=>document.getElementById(i),re=new Set(RETEST),q=new URLSearchParams(location.search);
+let T=M.map(m=>({d:m[0],own:m[8].filter(v=>re.has(v[1])).map(v=>v[1]),c:(C[m[0]]||[]).map(c=>c[0])})).filter(t=>t.own.length||t.c.length);
+if(q.has('n'))T=T.slice(0,+q.get('n'));
+const R={},F={};let k=0,fini=0,on=false;
+const show=()=>{const v=Object.values(R);$('b').max=T.length;$('b').value=fini;
+ $('s').textContent=(fini===T.length&&T.length?'Terminé. ':'')+fini+' matchs sur '+T.length+', '+v.filter(x=>x==='ok').length+' vidéos lisibles, '+v.filter(x=>x[0]==='e').length+' bloquées, '+v.filter(x=>x==='delai').length+' sans réponse';
+ $('r').value=JSON.stringify({ok:Object.keys(R).filter(i=>R[i]==='ok'),delai:Object.keys(R).filter(i=>R[i]==='delai'),bloque:Object.keys(R).filter(i=>R[i][0]==='e'),choix:F})};
+const lane=()=>{const d=document.createElement('div');$('p').append(d);let fin=null;
+ const essai=id=>new Promise(ok=>{if(R[id])return ok(R[id]);let s=0;const t=setInterval(()=>{if(!document.hidden&&++s>=20)end('delai')},1000),end=x=>{if(!fin)return;fin=null;clearInterval(t);R[id]=x;show();ok(x)};fin=end;p.loadVideoById(id)});
+ const run=async()=>{while(k<T.length){const t=T[k++];let bon=false;
+  for(const i of t.own)if(await essai(i)==='ok')bon=true;
+  if(!bon)for(const i of t.c)if(await essai(i)==='ok'){F[t.d]=i;break}
+  fini++;show()}p.stopVideo()};
+ const p=new YT.Player(d,{host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1},events:{onReady:()=>{p.mute();run()},onStateChange:e=>{if(e.data===1&&fin)fin('ok')},onError:e=>fin&&fin('erreur '+e.data)}})};
+$('go').onclick=()=>{if(on)return;if(!(window.YT&&YT.Player)){$('s').textContent='YouTube charge encore, réessaie dans une seconde.';return}on=true;for(let i=0;i<Math.min(6,T.length);i++)lane()};
+$('c').onclick=async()=>{try{await navigator.clipboard.writeText($('r').value);$('c').textContent='Copié'}catch(e){$('r').select()}};
+show();
 </script></html>
