@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Entre ta date de naissance et regarde les buts de Messi ce jour-là.">
+<meta property="og:title" content="Messi a-t-il marqué le jour de ton anniversaire ?">
+<meta property="og:description" content="937 buts, 366 jours : entre ta date et regarde.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2379c3ee'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffc72c'/%3E%3C/svg%3E">
+<title>Messi, le jour J</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#79c3ee,#0c3f66);--bg:light-dark(#fff,#06243c);--ink:light-dark(#0a2540,#eef7fd);--sun:#ffc72c;--soft:light-dark(#d8eefa,#0f4a76);--line:light-dark(#0a254026,#eef7fd2e);--g0:light-dark(#ffffff66,#ffffff12);--g1:light-dark(#4a9bd0,#3f8fc6);--g2:light-dark(#1c669f,#7cc6f0);--g3:light-dark(#0a2f55,#e3f4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;line-height:1;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--sky)}
+h1{font-size:clamp(34px,5.4vw,52px)}
+form{display:grid;grid-template-columns:1fr 1.6fr 1.3fr;gap:10px;margin:20px 0 22px;max-width:560px}
+label{font-weight:600;font-size:14px}select{display:block;width:100%;height:50px;margin-top:4px;padding:0 10px;font-size:17px;font-weight:600;background:var(--bg);border:0;border-radius:6px}
+.res{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--bg);border-radius:10px;overflow:hidden}
+.score{background:#0a2540;color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:center}
+.score .num{font-size:clamp(110px,19vw,210px);line-height:.82;color:var(--sun)}
+.score p{margin:14px 0 0;font-size:20px;font-weight:700;line-height:1.25}.score small{display:block;font-size:15px;font-weight:400;margin-top:8px}
+.list{padding:8px 22px}
+.m{display:grid;grid-template-columns:58px 1fr auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--line)}.m:last-child{border:0}
+.m .y{font:800 26px/1 'Big Shoulders Display',sans-serif;grid-row:span 2}.m b{font-size:17px;line-height:1.25}.m .s{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.m small{grid-column:2/4;font-size:14px}.m .d{grid-column:2/4;justify-self:start;background:var(--sun);color:#0a2540;font-weight:700;font-size:14px;padding:2px 8px;border-radius:4px;margin-top:4px}
+.m .v{grid-column:2/4;justify-self:start;display:flex;align-items:center;min-height:44px;color:inherit;font-weight:600;font-size:15px;text-underline-offset:3px}
+.vs{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.p{background:var(--ink);color:var(--bg);border:0;border-radius:6px;min-height:44px;padding:0 14px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:9px}.p::before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--sun)}.p[aria-expanded=true]::before{border:0;width:10px;height:10px;background:var(--sun)}
+.pl{grid-column:1/4;margin-top:10px}.pl .box{aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}.pl iframe{width:100%;height:100%;border:0;display:block}.pl p{margin:6px 0 0;font-size:14px}.pl a{color:inherit}
+.none{padding:16px 0}.none p{margin:0 0 12px}
+.lk{background:var(--soft);border:0;border-radius:6px;min-height:44px;padding:8px 14px;font-weight:600;margin:0 8px 8px 0;text-align:left}
+#copy{margin-top:14px;background:var(--ink);color:var(--bg)}
+@media(max-width:620px){.res{grid-template-columns:1fr}.score{padding:18px 20px}.score .num{font-size:110px}.list{max-height:none;padding:4px 18px}}
+</style>
+<header class="band top"><div class="in">
+<h1>Messi a-t-il marqué le jour de ton anniversaire ?</h1>
+<form id="f"><label for="d">Jour<select id="d"></select></label><label for="mo">Mois<select id="mo"></select></label><label for="y">Année<select id="y"></select></label></form>
+<div class="res" aria-live="polite"><div class="score" id="score"></div><div class="list" id="list"></div></div>
+<button class="lk" id="copy" type="button">Copier mon résultat</button>
+</div></header>
+<style>
+.cal{background:var(--soft)}h2{font-size:clamp(28px,4vw,42px)}.cal p{max-width:62ch;margin:10px 0 18px}
+#g{display:grid;grid-template-columns:44px repeat(31,minmax(0,1fr));gap:3px}
+#g span{font-size:13px;font-weight:600;align-self:center}
+#g button{aspect-ratio:1;border:0;padding:0;border-radius:3px;background:var(--g0)}
+#g .a{background:var(--g1)}#g .b{background:var(--g2)}#g .c{background:var(--g3)}#g .z{box-shadow:inset 0 0 0 1px var(--line)}
+#g button:hover{outline:2px solid var(--ink)}#g .on{background:var(--sun)!important;outline:2px solid var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px}.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+@media(max-width:700px){#g{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:auto repeat(31,20px);gap:3px}#g button{aspect-ratio:auto}#g span{text-align:center}}
+</style>
+<section class="band cal"><div class="in"><h2 id="ct"></h2><p>Chaque case est un jour de l'année, tous matchs officiels et sélections compris. Clique sur n'importe laquelle, celle d'un pote ou de ta mère.</p>
+<div id="g"></div>
+<div class="key"><span><i style="background:var(--g0);box-shadow:inset 0 0 0 1px var(--line)"></i>aucun but</span><span><i style="background:var(--g1)"></i>1 ou 2</span><span><i style="background:var(--g2)"></i>3 à 5</span><span><i style="background:var(--g3)"></i>6 et plus</span><span><i style="background:var(--sun)"></i>ta date</span></div></div></section>
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px 56px}
+.row{display:grid;grid-template-columns:118px 1fr 34px;gap:12px;align-items:center;width:100%;min-height:30px;font-weight:600}
+button.row{background:none;border:0;padding:0;min-height:44px;text-align:left}.row i{display:block;height:16px;border-radius:0 3px 3px 0;background:var(--g1)}.row .hi{background:var(--sun)}
+.two h2{margin-bottom:16px}footer{font-size:14px;border-top:1px solid var(--line)}footer p{max-width:80ch;margin:0 0 8px}footer a{color:inherit}
+</style>
+<section class="band"><div class="in two"><div><h2>Les dates les plus gâtées</h2><div id="best"></div></div><div><h2>En juillet, il est en vacances</h2><div id="mon"></div></div></div></section>
+<footer class="band"><div class="in"><p>937 buts en matchs officiels et en sélection, jusqu'au 1er novembre 2026. Les matchs amicaux de clubs ne comptent pas. La date retenue est celle du lieu du match : un but marqué le soir à Miami n'est pas décalé au lendemain.</p><p>Données : <a href="https://github.com/Mohaiminul2/lm10-career-analysis">lm10-career-analysis</a>, recoupées avec <a href="https://www.messistat.com/en/days">MessiStat</a>, <a href="https://www.messivsronaldo.info/messi-goal-explorer">messivsronaldo.info</a>, <a href="https://www.kaggle.com/datasets/leancorv/all-messi-goals-20052026">leancorv</a> (liens vidéo) et <a href="https://en.wikipedia.org/wiki/List_of_international_goals_scored_by_Lionel_Messi">Wikipédia</a>. Les vidéos sont hébergées sur YouTube et ne se chargent qu'au clic. Site de fan, sans lien avec Lionel Messi ni ses clubs.</p></div></footer>
+<script src="buts.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],SL=['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'],L=[31,29,31,30,31,30,31,31,30,31,30,31];
+const by={},days=[];M.forEach(m=>(by[m[0].slice(5)]??=[]).push(m));
+const key=(m,d)=>String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+L.forEach((n,m)=>{for(let d=1;d<=n;d++)days.push([m,d])});
+const cnt=(m,d)=>(by[key(m,d)]||[]).reduce((s,x)=>s+x[6].length,0);
+const nm=(m,d)=>(d===1?'1er':d)+' '+MO[m],bu=n=>n+(n>1?' buts':' but');
+let m=5,d=24,y=0;
+const opt=(v,t)=>`<option value="${v}">${t}</option>`;
+$('mo').innerHTML=MO.map((t,i)=>opt(i,t)).join('');
+$('y').innerHTML=opt(0,"au choix")+Array.from({length:97},(_,i)=>opt(2026-i,2026-i)).join('');
+const go=(a,b)=>`<button type="button" class="lk" data-k="${a},${b}">${nm(a,b)} : ${bu(cnt(a,b))}</button>`;
+const mins=a=>a.map(x=>{const t=x.slice(-1);return x.replace(/[pc]$/,'')+"'"+(t==='p'?' (pen.)':t==='c'?' (coup franc)':'')}).join(', ');
+const EQ={'Barça':'Barcelona','Argentine':'Argentina'},vid=x=>'https://www.youtube.com/results?search_query='+encodeURIComponent(`Messi goal${x[6].length>1?'s':''} ${EQ[x[1]]||x[1]} vs ${x[7]} ${x[3]} ${x[0].slice(0,4)}`);
+const lab=v=>`Voir le${v.length>1?'s buts':' but'} (${v.map(t=>t+"'").join(', ')})`;
+const film=x=>x[8].length?`<div class="vs">${x[8].map(([t,id])=>`<button type="button" class="p" aria-expanded="false" data-v="${id}" data-q="${vid(x)}">${lab(t)}</button>`).join('')}</div>`:`<a class="v" href="${vid(x)}" target="_blank" rel="noopener">Chercher la vidéo sur YouTube</a>`;
+let api,player;
+const yt=()=>api??=new Promise((ok,ko)=>{window.onYouTubeIframeAPIReady=ok;const e=document.createElement('script');e.src='https://www.youtube.com/iframe_api';e.onerror=()=>{api=null;ko()};document.head.append(e)});
+function stop(){try{player?.destroy()}catch(e){}player=null;document.querySelector('.pl')?.remove();document.querySelectorAll('.p[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'))}
+async function play(b){
+ const open=b.getAttribute('aria-expanded')==='true';stop();if(open)return;
+ b.setAttribute('aria-expanded','true');
+ const w=document.createElement('div');w.className='pl';w.innerHTML=`<div class="box"><div></div></div><p><a href="https://www.youtube.com/watch?v=${b.dataset.v}" target="_blank" rel="noopener">Ouvrir sur YouTube</a></p>`;b.closest('.m').append(w);w.scrollIntoView({block:'nearest'});
+ const fail=()=>{if(!w.isConnected)return;w.innerHTML=`<p>Cette vidéo ne peut pas être lue ici (retirée ou réservée à YouTube). <a href="https://www.youtube.com/watch?v=${b.dataset.v}" target="_blank" rel="noopener">L'ouvrir sur YouTube</a> ou <a href="${b.dataset.q}" target="_blank" rel="noopener">en chercher une autre</a>.</p>`};
+ try{await yt()}catch(e){return fail()}
+ if(!w.isConnected)return;
+ player=new YT.Player(w.querySelector('.box>div'),{host:'https://www.youtube-nocookie.com',videoId:b.dataset.v,playerVars:{autoplay:1,playsinline:1,rel:0,hl:'fr'},events:{onError:fail}});
+}
+function near(){const i=days.findIndex(x=>x[0]===m&&x[1]===d),f=s=>{for(let k=1;k<366;k++){const x=days[(i+s*k+732)%366];if(cnt(...x))return x}};return[f(-1),f(1)]}
+function age(x){const a=+x[0].slice(0,4)-y;if(!y||a<0)return'';return a===0?'<span class="d">Le jour même de ta naissance</span>':`<span class="d">Le jour de tes ${a} an${a>1?'s':''}</span>`}
+function draw(){stop();
+ $('d').innerHTML=Array.from({length:L[m]},(_,i)=>opt(i+1,i+1)).join('');$('d').value=d;$('mo').value=m;$('y').value=y;
+ const a=(by[key(m,d)]||[]).slice().reverse(),n=cnt(m,d),own=m===5&&d===24;
+ const liv=y?a.filter(x=>+x[0].slice(0,4)>=y).reduce((s,x)=>s+x[6].length,0):0;
+ $('score').innerHTML=`<div class="num">${n}</div><p>${n>1?'buts':'but'} un ${nm(m,d)}<small>${own?"C'est son propre anniversaire, et il n'y a jamais marqué. Essaie le tien.":n?`En ${a.length} match${a.length>1?'s':''}.`+(y&&liv<n?` Dont ${liv} depuis ta naissance.`:''):'Tu fais partie des '+zero+' dates oubliées.'}</small></p>`;
+ $('list').innerHTML=n?a.map(x=>`<div class="m"><span class="y">${x[0].slice(0,4)}</span><b>${x[1]} – ${x[2]}</b><span class="s">${x[3]}</span><small>${mins(x[6])} · ${x[5]}</small>${age(x)}${film(x)}</div>`).join(''):`<div class="none"><p>Les dates avec but les plus proches :</p>${near().map(x=>go(...x)).join('')}</div>`;
+ $('list').scrollTop=0;$('copy').textContent='Copier mon résultat';
+ document.querySelectorAll('#g .on').forEach(e=>e.classList.remove('on'));document.querySelector(`#g [data-k="${m},${d}"]`).classList.add('on');
+}
+const zero=days.filter(x=>!cnt(...x)).length;
+$('ct').textContent=`${366-zero} jours avec but, ${zero} sans`;
+$('g').innerHTML=L.map((n,a)=>`<span style="--r:${a}">${MO[a].slice(0,a===5||a===6?4:3).replace('juin','jun').replace('juil','jul')}</span>`+Array.from({length:31},(_,i)=>{if(i>=n)return'<div></div>';const c=cnt(a,i+1);return`<button type="button" data-k="${a},${i+1}" class="${c>5?'c':c>2?'b':c?'a':'z'}" title="${nm(a,i+1)} : ${bu(c)}" aria-label="${nm(a,i+1)} : ${bu(c)}"></button>`}).join('')).join('');
+const top=days.map(x=>[...x,cnt(...x)]).sort((a,b)=>b[2]-a[2]).slice(0,8);
+$('best').innerHTML=top.map(t=>`<button type="button" class="row" data-k="${t[0]},${t[1]}"><span>${nm(t[0],t[1])}</span><i style="width:${t[2]*10}%"></i><span>${t[2]}</span></button>`).join('');
+const pm=L.map((n,a)=>{let s=0;for(let i=1;i<=n;i++)s+=cnt(a,i);return s}),mx=Math.max(...pm);
+$('mon').innerHTML=pm.map((s,a)=>`<div class="row"><span>${MO[a]}</span><i class="${a===6?'hi':''}" style="width:${s/mx*100}%"></i><span>${s}</span></div>`).join('');
+const readHash=()=>{const h=/^#(\d{1,2})-([a-z]+)$/.exec(location.hash);if(!h)return;const a=SL.indexOf(h[2]);if(a>=0&&+h[1]>=1&&+h[1]<=L[a]){m=a;d=+h[1]}};
+const pick=(a,b)=>{m=a;d=Math.min(b,L[a]);draw();try{history.replaceState(null,'',`#${d}-${SL[m]}`)}catch(e){}};
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('f').addEventListener('change',()=>{y=+$('y').value;pick(+$('mo').value,+$('d').value)});
+document.addEventListener('click',e=>{const v=e.target.closest('.p');if(v)return play(v);const b=e.target.closest('[data-k]');if(!b)return;pick(...b.dataset.k.split(',').map(Number));if(!b.closest('.list'))$('f').scrollIntoView({block:'start'})});
+$('copy').addEventListener('click',async()=>{const n=cnt(m,d);try{await navigator.clipboard.writeText(n?`Messi a marqué ${bu(n)} un ${nm(m,d)}, le jour de mon anniversaire.`:`Messi n'a jamais marqué un ${nm(m,d)}, le jour de mon anniversaire.`);$('copy').textContent='Copié'}catch(e){$('copy').textContent='Copie impossible ici'}});
+addEventListener('hashchange',()=>{readHash();draw()});
+const start=s=>{readHash();if(s&&s.d){m=s.m;d=s.d;y=s.y}draw()};
+start();
+}
+</script></body></html>
