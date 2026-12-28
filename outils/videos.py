@@ -15,6 +15,8 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 BUTS = RACINE / "buts.js"
 JOURNAL = RACINE / "outils" / "videos-trouvees.csv"
+REFUS = RACINE / "outils" / "videos-refusees.txt"
+REFUSEES = {l.split()[0] for l in REFUS.read_text(encoding="utf-8").splitlines() if l.strip() and l[0] != "#"} if REFUS.exists() else set()
 EQUIPE = {"Barça": "Barcelona", "Argentine": "Argentina"}
 MOTS_EQUIPE = {"Barça": ["barcelona", "barca", "fcb"], "PSG": ["psg", "paris"],
                "Inter Miami": ["miami"], "Argentine": ["argentin"]}
@@ -47,7 +49,7 @@ ALIAS = {
 }
 REJET = re.compile(r"\b(fifa ?[012]\d|fc ?2[4-9]|pes ?\d*|e ?football|gameplay|ps[345]|xbox|simulation|reaction|reacts?|reaccion|"
                    r"preview|prediction|predicted|lineups?|podcast|press conference|rueda de prensa|interview|women|femen\w*|femin\w*|"
-                   r"u ?(?:17|19|20|23)|legends|trailer|full match|partido completo|live stream|en vivo|lego|animation|minecraft)\b")
+                   r"u ?(?:17|19|20|23)|legends|trailer|full match|partido completo|live stream|en vivo|lego|animation|minecraft|442oons|cartoon|parod\w*|vlog\w*|gamedayvlog|stands|tribun\w*|camp nou view|stats|miss|skills?)\b")
 MOIS = "january february march april may june july august september october november december".split()
 
 
@@ -90,7 +92,7 @@ def note(match, v):
     adv = match[7]
     y, m, d = map(int, date.split("-"))
     t, w = norm(v.get("title")), mots(v.get("title"))
-    if REJET.search(w) or not any(" " + n in w for n in noms(adv)):
+    if v.get("id") in REFUSEES or REJET.search(w + mots(v.get("channel")).replace("skills", "")) or not any(" " + n in w for n in noms(adv)):
         return None
     messi = " messi" in w
     if not messi and not any(" " + n in w for n in MOTS_EQUIPE[eq]):
@@ -213,6 +215,11 @@ def main():
             if k == 20 and rates >= 18:
                 sys.exit("YouTube bloque les recherches depuis cette machine. Relance le script depuis ton ordinateur.")
     BUTS.write_text("\n".join(lignes), encoding="utf-8")
+    if JOURNAL.exists():
+        nouveaux = {j[0] for j in journal}
+        with JOURNAL.open(encoding="utf-8") as f:
+            anciens = [l for l in list(csv.reader(f))[1:] if l and l[0] not in nouveaux]
+        journal = sorted(anciens + journal, key=lambda j: j[0])
     with JOURNAL.open("w", newline="", encoding="utf-8") as f:
         c = csv.writer(f)
         c.writerow(["date", "equipe", "adversaire", "score", "note", "video", "titre", "chaine", "duree"])

@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Relecture des vidéos</title>
+<style>body{margin:4px;font:12px/1.2 system-ui;background:#111;color:#fff}#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px}a{color:#fff;text-decoration:none}img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}</style>
+<div id="g"></div><script src="../buts.js"></script><script>
+// #1, #2… : pages de 50 vidéos trouvées automatiquement
+const draw=()=>{const n=+location.hash.slice(1)||1,l=M.filter(m=>m[8].some(v=>v[2]==='r'));
+document.getElementById('g').innerHTML=l.slice((n-1)*50,n*50).map(m=>`<a href="https://www.youtube.com/watch?v=${m[8][0][1]}"><img src="https://i.ytimg.com/vi/${m[8][0][1]}/mqdefault.jpg" alt="">${m[0]} ${m[7]}</a>`).join('')};
+addEventListener('hashchange',draw);draw()</script></html>
