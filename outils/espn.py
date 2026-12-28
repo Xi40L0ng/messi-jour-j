@@ -29,6 +29,12 @@ def lit(url):
     return None
 
 
+def court(x):
+    return {"min": x["clock"].get("displayValue"), "s": x["clock"].get("value"), "w": x.get("wallclock"), "per": x["period"]["number"], "type": x["type"]["type"],
+            "txt": x.get("text") or x.get("shortText"), "a": [x.get("fieldPositionX"), x.get("fieldPositionY")],
+            "b": [x.get("fieldPosition2X"), x.get("fieldPosition2Y"), x.get("fieldPosition2Z")]}
+
+
 def norm(t):
     return unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()
 
@@ -47,12 +53,25 @@ def match(m):
             s = lit(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard?dates={d}&limit=300")
             for e in (s or {}).get("events", []):
                 if eq in norm(e.get("name")):
-                    p = lit(f"https://sports.core.api.espn.com/v2/sports/soccer/leagues/{lg}/events/{e['id']}/competitions/{e['id']}/plays?limit=1000")
-                    buts = [{"min": x["clock"].get("displayValue"), "per": x["period"]["number"], "type": x["type"]["type"], "txt": x.get("text"),
-                             "a": [x.get("fieldPositionX"), x.get("fieldPositionY")], "b": [x.get("fieldPosition2X"), x.get("fieldPosition2Y"), x.get("fieldPosition2Z")],
-                             "g": [x.get("goalPositionX"), x.get("goalPositionY"), x.get("goalPositionZ")]}
-                            for x in (p or {}).get("items", []) if x.get("scoringPlay") and not x.get("shootout") and "messi" in norm(re.split(r"Assisted by", x.get("text") or x.get("shortText") or "")[0])]
-                    return date, {"id": e["id"], "ligue": lg, "nom": e.get("name"), "n": (p or {}).get("count", 0), "buts": buts}
+                    base = f"https://sports.core.api.espn.com/v2/sports/soccer/leagues/{lg}/events/{e['id']}/competitions/{e['id']}/plays?limit=900&page="
+                    p = lit(base + "1") or {}
+                    P = p.get("items", [])
+                    for n in range(2, (p.get("pageCount") or 1) + 1):
+                        P += (lit(base + str(n)) or {}).get("items", [])
+                    buts, autres = [], []
+                    for i, x in enumerate(P):
+                        if not x.get("scoringPlay") or x.get("shootout"):
+                            continue
+                        t = x.get("text") or x.get("shortText") or x.get("alternativeText") or ""
+                        b = court(x)
+                        if "messi" not in norm(re.split(r"Assisted by", t)[0]):
+                            autres.append(b)
+                            continue
+                        eqp = (x.get("team") or {}).get("$ref", "").split("?")[0]
+                        if len(P) > 500:  # match détaillé : garder l'action qui précède
+                            b["avant"] = [dict(court(y), eq=(y.get("team") or {}).get("$ref", "").split("?")[0] == eqp) for y in P[max(0, i - 25):i + 3]]
+                        buts.append(b)
+                    return date, {"id": e["id"], "ligue": lg, "nom": e.get("name"), "n": len(P), "buts": buts, "autres": autres}
     return date, None
 
 
