@@ -6,6 +6,12 @@ Messi a-t-il marqué le jour de ton anniversaire ? Entre ta date de naissance : 
 - 292 jours de l'année avec but, 74 sans
 - Une vidéo pour la grande majorité des 618 matchs, lue dans la page quand YouTube le permet ; sinon un lien direct vers YouTube, ou une recherche
 
+## La 3D
+
+`but3d.html` rejoue 506 buts en 3D (three.js) : trajectoire réelle du ballon, position réelle des joueurs au moment du tir pour 448 d'entre eux, déplacements et gestes estimés. Données dans `buts3d.js`, tirées de [StatsBomb Open Data](https://github.com/statsbomb/open-data).
+
+![StatsBomb](img/statsbomb.png)
+
 ## Fichiers
 
 - `index.html` : la page, sans dépendance ni étape de build
