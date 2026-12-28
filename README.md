@@ -4,7 +4,7 @@ Messi a-t-il marqué le jour de ton anniversaire ? Entre ta date de naissance : 
 
 - 937 buts, jusqu'au 1er novembre 2026 (matchs officiels et sélection, sans les amicaux de clubs)
 - 292 jours de l'année avec but, 74 sans
-- Une vidéo proposée pour 617 matchs sur 618 : le but seul pour 173 matchs, une vidéo du match trouvée automatiquement pour les autres (certaines peuvent refuser la lecture hors de YouTube)
+- Une vidéo pour la grande majorité des 618 matchs, lue dans la page quand YouTube le permet ; sinon un lien direct vers YouTube, ou une recherche
 
 ## Fichiers
 
@@ -16,6 +16,8 @@ Pour ajouter une vidéo, compléter le dernier champ de la ligne du match : `[["
 ## Compléter les vidéos
 
 Onglet Actions → « Chercher les vidéos manquantes » → Run workflow. Le résultat arrive sur la branche `videos-auto`, à relire avant fusion. En local : `pip install yt-dlp` puis `python outils/videos.py`.
+
+`outils/test-lecture.html` teste la lecture réelle dans le navigateur, `outils/images.html` montre trois images de chaque vidéo à relire.
 
 ## Sources
 
